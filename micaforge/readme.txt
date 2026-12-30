@@ -4,7 +4,7 @@ Tags: analytics, statistics, ai crawlers, cookieless, woocommerce
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,7 +71,15 @@ Yes. The script is in the cached page. If your plugin combines or delays scripts
 
 No. The event comes from the browser. Use it to compare channels, not for bookkeeping.
 
+== Screenshots ==
+
+1. The settings, with the check of the connection.
+2. A shared Micaforge dashboard in wp-admin.
+
 == Changelog ==
+
+= 1.0.1 =
+* An old result of the connection check no longer shows after you save new settings.
 
 = 1.0.0 =
 * First release.

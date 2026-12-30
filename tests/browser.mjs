@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { request } from "node:http";
 import { chromium } from "playwright-core";
 
-const { PORT, PRODUCT, MICAFORGE_URL, SITE_ID, INGEST_KEY, API_KEY, SHOTS } = process.env;
+const { PORT, PRODUCT, MICAFORGE_URL, SITE_ID, INGEST_KEY, API_KEY, SHOTS, SHARED_LINK } = process.env;
 const site = `http://www.example.test:${PORT}`;
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || undefined,
@@ -66,6 +66,7 @@ try {
   await admin.waitForSelector(".notice-success");
   console.log("ok  the connection check tells a wrong key from a right one");
   await save({ forms: true });
+  assert.ok(!(await admin.content()).includes("Connected."), "an old result stands next to new settings");
   assert.equal(await admin.locator("#micaforge-ingest_key").inputValue(), "", "the form must not show the key");
   assert.ok(!(await admin.content()).includes(INGEST_KEY), "the key is in the page");
   if (SHOTS) {
@@ -73,6 +74,14 @@ try {
     await admin.setViewportSize({ width: 390, height: 844 });
     await admin.screenshot({ path: `${SHOTS}/wp-settings-390.png`, fullPage: true });
     await admin.setViewportSize({ width: 1440, height: 1000 });
+  }
+
+  if (SHARED_LINK) {
+    await save({ shared_link: SHARED_LINK });
+    await admin.goto(`${site}/wp-admin/index.php?page=micaforge-dashboard`);
+    await admin.frameLocator("iframe").locator("text=/visitors/i").first().waitFor({ timeout: 30000 });
+    if (SHOTS) await admin.screenshot({ path: `${SHOTS}/wp-dashboard.png` });
+    console.log("ok  the shared dashboard shows in wp-admin");
   }
 
   // A signed-in author is not counted.

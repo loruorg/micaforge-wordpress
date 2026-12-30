@@ -239,8 +239,9 @@ final class Settings_Page {
 	 * Say what the connection check found.
 	 */
 	private static function check_result() {
+		// WordPress keeps the address after a save, so an old result would stand next to new settings.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only selects a message.
-		if ( ! isset( $_GET['micaforge_status'] ) ) {
+		if ( ! isset( $_GET['micaforge_status'] ) || isset( $_GET['settings-updated'] ) ) {
 			return;
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only selects a message.
